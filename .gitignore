@@ -1,0 +1,16 @@
+# Zig
+zig-out/
+.zig-cache/
+
+# Go
+*.exe
+*.test
+
+# Input files (optional - some people gitignore these
+# since AoC asks you not to share inputs publicly)
+**/input.txt
+
+# Editor
+.vscode/
+.idea/
+*.swp
