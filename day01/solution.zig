@@ -2,35 +2,36 @@ const std = @import("std");
 
 pub fn main(init: std.process.Init) !void {
     var stdin_buffer: [1024]u8 = undefined;
-
     var stdin_reader = std.Io.File.stdin().reader(init.io, &stdin_buffer);
-
     const stdin = &stdin_reader.interface;
 
     var floor: i32 = 0;
-    var byteIindex: u32 = 0;
-    var position: u32 = undefined;
+    var position: u32 = 0;
+    var basement_position: ?u32 = null;
 
-    while (true) : (byteIindex += 1) {
-        const byte = stdin.takeByte() catch |err| {
-            const errorName = @errorName(err);
-            const is_equal = std.mem.eql(u8, "EndOfStream", errorName);
-            if (is_equal) break;
-            return err;
+    while (true) {
+        const byte = stdin.takeByte() catch |err| switch (err) {
+            error.EndOfStream => break,
+            else => return err,
         };
 
-        if (byte == '(') {
-            floor += 1;
+        switch (byte) {
+            '(' => floor += 1,
+            ')' => floor -= 1,
+            else => continue,
         }
 
-        if (byte == ')') {
-            floor -= 1;
-        }
+        position += 1;
 
-        if (floor == -1) {
-            position = byteIindex + 1;
-            std.debug.print("Santa is in basement, position: {}\n", .{position});
+        if (floor == -1 and basement_position == null) {
+            basement_position = position;
         }
     }
-    std.debug.print("Floor Number: {}\n", .{floor});
+
+    std.debug.print("Part 1 - Floor: {}\n", .{floor});
+    if (basement_position) |p| {
+        std.debug.print("Part 2 - First basement position: {}\n", .{p});
+    } else {
+        std.debug.print("Part 2 - Santa never enters the basement\n", .{});
+    }
 }
