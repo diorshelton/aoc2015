@@ -17,6 +17,8 @@ pub fn main(init: std.process.Init) !void {
     //
     //    const prisms = [_][]const u8{ test0, test1 };
 
+    var totalWrappingPaper: u32 = undefined;
+
     while (try reader.takeDelimiter('\n')) |prism| {
         std.debug.print("parsing measurements: {s}\n", .{prism});
 
@@ -34,8 +36,18 @@ pub fn main(init: std.process.Init) !void {
 
         const paper = calcuLatePaperNeeded(&dimensions);
 
-        std.debug.print("Paper needed: {any}\n\n", .{paper});
+        totalWrappingPaper += paper;
     }
+
+    var testArray0 = [3]u32{ 1, 1, 10 };
+    var testArray1 = [3]u32{ 2, 3, 4 };
+
+    const testValue0 = calcuLatePaperNeeded(&testArray0);
+    const testValue1 = calcuLatePaperNeeded(&testArray1);
+
+    std.debug.print("Test calculatePaperNeeded: {}\n\nTest calculatePaperNeeded: {}\n", .{ testValue0, testValue1 });
+
+    std.debug.print("Wrapping Paper total: {any}\n\n", .{totalWrappingPaper});
 }
 
 pub fn calcuLatePaperNeeded(dimesions: *[3]u32) u32 {
@@ -54,6 +66,9 @@ pub fn calcuLatePaperNeeded(dimesions: *[3]u32) u32 {
     const extra = @min(d1, d2, d3);
 
     total = paperDimensions + extra;
+    std.debug.print("Wrapping Paper total: {any}\n\n", .{total});
 
     return total;
 }
+
+//pub fn calcuLateRibbonNeeded(dimensions: *[3]u32) u32 {}
