@@ -92,6 +92,8 @@ pub fn countHousesTwo(allocator: std.mem.Allocator, instructions: []const u8) !u
     return map.count();
 }
 
+// FIXME: both tests below call countHouses/countHousesTwo, which return `!u32`
+// (an error union). Comparing against a plain u32 won't work without `try`.
 test "Part One" {
     const allocator = std.testing.allocator;
     const testOne = ">";

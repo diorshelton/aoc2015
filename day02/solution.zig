@@ -17,6 +17,7 @@ pub fn main(init: std.process.Init) !void {
     //
     //    const prisms = [_][]const u8{ test0, test1 };
 
+    // FIXME: initialize to 0. `undefined` means `+=` below starts from garbage.
     var totalWrappingPaper: u32 = undefined;
 
     while (try reader.takeDelimiter('\n')) |prism| {
